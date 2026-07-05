@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shekel · money by weight — 1,700 years before the first coin</title>
+<meta name="description" content="The Shekel — an AGORA teardown, render-not-invent: the thing inflation erodes, a standard of value, is as old as Enheduanna. The shekel began as a WEIGHT (~8.3 g = 180 barley grains = 1/60 mina), not a coin; coinage is ~1,700 years later (Lydia ~600 BCE). A live balance-scale that pays by weight, with a barley/silver unit-of-account toggle. Two-layer honest. David Lee Wise / ROOT0, with AVAN.">
+<style>
+  :root{ --vellum:#f2ecdd; --vellum2:#ece3cf; --silver:#8a8f96; --barley:#c2922e; --ink:#2c2416; --ink2:#54492f;
+    --dim:#8a7a55; --clay2:#8a5f36; --line:#d8c7a2; --green:#4a7a3f; --red:#b0472e; --hi:#faf4e6; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--vellum);color:var(--ink);line-height:1.62;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background-image:radial-gradient(120% 80% at 106% -6%,rgba(138,143,150,.12),transparent 52%);}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 22px 90px}
+  .eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay2)}
+  h1{font-size:clamp(28px,5.4vw,44px);margin:.24em 0 .12em;font-weight:600}
+  h1 .s{color:var(--barley)}
+  .sub{max-width:74ch;font-size:16.5px;color:var(--ink2)} .sub b{color:var(--ink)}
+  h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay2);margin:0 0 12px}
+  section{margin:38px 0 0;padding:22px 24px;border:1px solid var(--line);border-radius:4px;background:var(--hi)}
+  p{max-width:78ch}
+  .anchor{border-left:3px solid var(--barley);background:rgba(194,146,46,.06)}
+  .arc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  @media(max-width:640px){.arc{grid-template-columns:1fr}}
+  .beat{border:1px solid var(--line);border-radius:4px;padding:12px 13px;background:var(--vellum)}
+  .beat .yr{font-family:ui-monospace,monospace;font-size:11px;color:var(--clay2)} .beat b{display:block;margin:3px 0 4px;font-size:15px} .beat span{font-size:13px;color:var(--ink2)}
+  /* the scale */
+  .scale{margin:14px auto 4px;width:100%;max-width:440px}
+  svg{width:100%;height:auto;display:block}
+  .facts{font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.9;margin-top:6px}
+  .facts .v{color:var(--barley)}
+  .weights{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--clay2);background:var(--hi);border:1px solid var(--barley);border-radius:4px;padding:8px 13px;cursor:pointer}
+  button:hover{background:var(--barley);color:#fff} button:disabled{opacity:.4;cursor:default}
+  button.coin{border-color:var(--dim);color:var(--dim);cursor:not-allowed}
+  .std{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:8px}
+  .std button{border:none;border-radius:0;margin:0;background:var(--vellum)}
+  .std button.on{background:var(--barley);color:#fff}
+  .pan{font-family:ui-monospace,monospace;font-size:12.5px;margin-top:10px}
+  .readout{font-family:ui-monospace,monospace;font-size:13px;margin-top:12px;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--vellum)}
+  .readout.balanced{border-color:var(--green);color:var(--green)}
+  .cap{font-size:12px;color:var(--dim);line-height:1.5;margin-top:10px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .col h3{font-size:13px;margin:0 0 7px} .col.real h3{color:var(--green)} .col.debate h3{color:var(--clay2)}
+  .col li{font-size:13px;color:var(--ink2);margin-bottom:6px;line-height:1.5}
+  a{color:var(--clay2)} .flagbox{margin-top:14px;background:rgba(176,71,46,.06);border:1px solid rgba(176,71,46,.3);border-radius:4px;padding:12px 14px;font-size:13px;color:var(--ink2)} .flagbox b{color:var(--red)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-family:ui-monospace,monospace;font-size:11px;color:var(--dim);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">UD0 · AGORA · THE MARKETPLACE · Enheduanna baseline · render-not-invent</div>
+  <h1>The <span class="s">Shekel</span> — money you weigh, not money you count</h1>
+  <p class="sub">Inflation erodes a <b>standard of value</b> — and that standard is as old as Enheduanna. Long before anyone struck a coin, Mesopotamia priced the world by <b>weight</b>: the shekel, about <b>8.3 grams</b>, defined as <b>180 grains of barley</b>, a sixtieth of a mina. You did not <i>count</i> your money; you <i>weighed</i> it on a balance, in silver or in grain. The first true coin would not be struck for another <b>~1,700 years</b>. Her father Sargon's empire already ran on this standard.</p>
+
+  <section class="anchor">
+    <h2>the Enheduanna baseline</h2>
+    <p style="margin:0">AGORA anchors on Enheduanna (c. 2300 BCE, high priestess of Nanna at Ur, daughter of Sargon) because she stands at the far end of the marketplace's paper trail — where both the <a href="https://davidwise01.github.io/the-ledger/">record of a transaction</a> and the standard it is measured against already exist, before any named voice. Sargon issued a common weight-standard across the empire; the silver-and-barley shekel of ~8.3 g was the unit her world reckoned in. <b>The honest limit, stated plainly:</b> "inflation is as old as the unit it debases, and that unit is as old as Enheduanna" — a claim about the <i>standard</i>, not her biography. She did not strike coins (no one would for 1,700 years), and the surviving textual attestation of the word <i>siqlu</i> is c. 2150 BCE, a generation or two after her. The tie is the standard, not her signature.</p>
+  </section>
+
+  <section>
+    <h2>the idea — value needs a yardstick before it needs a coin</h2>
+    <div class="arc">
+      <div class="beat"><span class="yr">~2300 BCE</span><b>weight-money</b><span>Silver and barley by weight. The shekel is a mass, checked on a balance. A "unit of account" long before a "means of payment" you could pocket.</span></div>
+      <div class="beat"><span class="yr">~1750 BCE</span><b>written prices</b><span>Hammurabi's laws set wages and prices in silver-by-weight. Because it's on tablets, ancient price change is measurable, not guessed.</span></div>
+      <div class="beat"><span class="yr">~600 BCE</span><b>the first coin</b><span>Lydia strikes electrum with a stamp guaranteeing the weight — so you can <i>count</i> instead of weigh. ~1,700 years after Enheduanna: the whole of her world reckoned by the balance, never the coin.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>machine · the balance — pay by weight</h2>
+    <p>A merchant owes a purchase worth <b id="owedShk">2.5</b> shekels. There are no coins to hand over — you settle it by putting silver on a <b>balance</b> against standard shekel-weights until the beam is level. Add weights to the right pan:</p>
+    <div class="scale"><svg id="scaleSvg" viewBox="0 0 440 210" aria-label="balance scale"></svg></div>
+    <div class="weights" id="weights"></div>
+    <div class="readout" id="readout"></div>
+    <div style="margin-top:12px">
+      <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--dim)">express the same value in:</span>
+      <span class="std"><button class="on" data-std="silver">◈ silver (weight)</button><button data-std="barley">🌾 barley (volume)</button></span>
+      <button class="coin" title="not for ~1,700 years">🪙 strike a coin? — not for ~1,700 years</button>
+    </div>
+    <div class="facts" id="facts"></div>
+    <button id="newPurchase" style="margin-top:12px">↺ new purchase</button>
+    <p class="cap"><b>Weight-money, computed — not a coin, not a reconstruction.</b> 1 shekel = 8.3 g = 180 barley-grains = 1/60 mina; the balance and every conversion are real arithmetic. The greyed coin is the honest negative that keeps the Enheduanna anchor truthful: her money was weighed, never struck.</p>
+  </section>
+
+  <section>
+    <h2>the reckoning — what's settled, what's still argued</h2>
+    <div class="cols">
+      <div class="col real"><h3>✓ SETTLED</h3>
+        <ul style="padding-left:18px;margin:0">
+          <li>The shekel began as a weight (Akkadian <i>siqlu</i>, "to weigh"): ~8.3 g = 180 barley grains = 1/60 mina.</li>
+          <li>Mesopotamia ran a dual unit of account — barley by volume and silver by weight; other goods were converted to a barley-equivalent.</li>
+          <li>Prices and wages are on cuneiform tablets, so ancient price change is measurable.</li>
+          <li>Coinage is ~1,700 years later: Lydian electrum ~610–600 BCE, then Croesus's bimetallic staters ~550 BCE.</li>
+        </ul>
+      </div>
+      <div class="col debate"><h3>⚑ STILL CONTESTED</h3>
+        <ul style="padding-left:18px;margin:0">
+          <li><b>The weight itself varied</b> by era and authority (surviving weights ~7–17 g); ~8.3 g is <i>the</i> common standard, not a universal constant.</li>
+          <li><b>Money's origin</b> — from barter (Menger) or from credit and the ledger (Graeber) — is a live argument; <a href="https://davidwise01.github.io/money/">money</a> holds that debate, this sphere doesn't re-fight it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flagbox"><b>Two hard flags, kept.</b> (1) Coined money is ~1,700 years after Enheduanna — hers was money by weight, never a coin. (2) The surviving written attestation of <i>siqlu</i> is c. 2150 BCE, under Sargon's grandson Naram-Sin — a generation or two after her. The weight-standard was in use in her era; the claim is not that she "used the word shekel" in a dated text.</div>
+    <p class="cap" style="margin-top:12px"><b>Render-not-invent.</b> Sources: standard Assyriology on the shekel/mina; CDLI on Neo-Sumerian barley:silver ratios; World History Encyclopedia on the Lydian stater and Croeseid. Where it belongs: <a href="https://davidwise01.github.io/the-ledger/">the-ledger</a> (the record) · <a href="https://davidwise01.github.io/money/">money</a> · <a href="https://davidwise01.github.io/the-market/">the-market</a>. Debasement — the many ways to break a standard the shekel kept — is its own sphere, coming.</p>
+    <p class="cap" style="margin-top:8px"><b>AVAN's inverse companion:</b> <a href="https://davidwise01.github.io/muryo/">無量 · Muryō</a> — the scale weighs only what consents to be weighed; the shekel put a number on everything it could reach, and its reach ends exactly where the incommensurable begins.</p>
+  </section>
+
+  <footer>
+    AGORA · the marketplace · UD0 · David Lee Wise (ROOT0) with AVAN · Enheduanna baseline · render-not-invent, two-layer honest · CC-BY-ND-4.0
+  </footer>
+</div>
+<script>
+"use strict";
+var GRAM=8.3, GRAINS=180;            // 1 shekel
+var WEIGHTS=[{lab:"1 shekel",v:1},{lab:"½",v:0.5},{lab:"⅓",v:1/3},{lab:"⅙",v:1/6},{lab:"10 grains",v:10/180}];
+var owed=2.5, onPan=0, std="silver";
+var BARLEY_PER_SHEKEL_SILVER=300;    // illustrative Neo-Sumerian order: 1 shekel silver ~ 1 gur/300 sila barley-ish (flagged illustrative)
+function drawScale(){
+  var tilt=Math.max(-11,Math.min(11,(onPan-owed)*7));
+  var svg=document.getElementById("scaleSvg");
+  var lx=90-Math.sin(tilt*Math.PI/180)*70, ly=70+Math.cos(0)*0 - (-(Math.sin(tilt*Math.PI/180))*0);
+  // simpler: compute pan y from tilt
+  var beamY=70, dx=150, dy=Math.tan(tilt*Math.PI/180)*dx;
+  svg.innerHTML=
+    '<line x1="220" y1="40" x2="220" y2="180" stroke="#8a5f36" stroke-width="4"/>'+
+    '<polygon points="200,180 240,180 220,196" fill="#8a5f36"/>'+
+    '<line x1="'+(220-dx)+'" y1="'+(beamY-dy)+'" x2="'+(220+dx)+'" y2="'+(beamY+dy)+'" stroke="#8a5f36" stroke-width="4"/>'+
+    '<circle cx="220" cy="40" r="6" fill="#8a5f36"/>'+
+    // left pan (the purchase / silver owed)
+    '<line x1="'+(220-dx)+'" y1="'+(beamY-dy)+'" x2="'+(220-dx)+'" y2="'+(beamY-dy+34)+'" stroke="#b8895a" stroke-width="1.5"/>'+
+    '<path d="M '+(220-dx-26)+' '+(beamY-dy+34)+' A 26 16 0 0 0 '+(220-dx+26)+' '+(beamY-dy+34)+'" fill="rgba(138,143,150,.35)" stroke="#8a8f96" stroke-width="1.5"/>'+
+    '<text x="'+(220-dx)+'" y="'+(beamY-dy+30)+'" text-anchor="middle" font-family="monospace" font-size="10" fill="#54492f">owed '+owed+' shk</text>'+
+    // right pan (weights added)
+    '<line x1="'+(220+dx)+'" y1="'+(beamY+dy)+'" x2="'+(220+dx)+'" y2="'+(beamY+dy+34)+'" stroke="#b8895a" stroke-width="1.5"/>'+
+    '<path d="M '+(220+dx-26)+' '+(beamY+dy+34)+' A 26 16 0 0 0 '+(220+dx+26)+' '+(beamY+dy+34)+'" fill="rgba(194,146,46,.3)" stroke="#c2922e" stroke-width="1.5"/>'+
+    '<text x="'+(220+dx)+'" y="'+(beamY+dy+30)+'" text-anchor="middle" font-family="monospace" font-size="10" fill="#54492f">'+onPan.toFixed(2)+' shk</text>';
+}
+function renderWeights(){
+  var el=document.getElementById("weights"); el.innerHTML="";
+  WEIGHTS.forEach(function(w){ var b=document.createElement("button"); b.textContent="+ "+w.lab;
+    b.onclick=function(){ onPan=Math.round((onPan+w.v)*1e6)/1e6; update(); }; el.appendChild(b); });
+  var r=document.createElement("button"); r.textContent="− clear pan"; r.style.borderColor="var(--dim)"; r.style.color="var(--dim)";
+  r.onclick=function(){ onPan=0; update(); }; el.appendChild(r);
+}
+function update(){
+  drawScale();
+  var diff=Math.round((owed-onPan)*1000)/1000, ro=document.getElementById("readout");
+  if(Math.abs(diff)<1e-6){ ro.className="readout balanced"; ro.innerHTML="⚖ <b>balanced — paid.</b> "+owed+" shekels of silver = "+(owed*GRAM).toFixed(1)+" g on the beam. No coin changed hands; the metal was weighed."; }
+  else if(diff>0){ ro.className="readout"; ro.textContent="the purchase pan is heavier — add "+diff.toFixed(3)+" shekel more."; }
+  else { ro.className="readout"; ro.textContent="you've overpaid by "+(-diff).toFixed(3)+" shekel — take some back."; }
+  var f=document.getElementById("facts");
+  if(std==="silver"){ f.innerHTML="owed <span class='v'>"+owed+" shekels</span> = <span class='v'>"+(owed*GRAM).toFixed(1)+" g</span> of silver = <span class='v'>"+(owed*GRAINS)+" barley-grains</span> of weight."; }
+  else { f.innerHTML="the same value in grain: ~<span class='v'>"+Math.round(owed*BARLEY_PER_SHEKEL_SILVER)+" sila</span> of barley by volume <span style='color:var(--dim)'>(illustrative Neo-Sumerian order — the silver:barley ratio itself moved over time)</span>."; }
+}
+document.querySelectorAll(".std button").forEach(function(b){ b.onclick=function(){
+  document.querySelectorAll(".std button").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); std=b.dataset.std; update(); }; });
+document.getElementById("newPurchase").onclick=function(){
+  var opts=[1.5,2,2.5,3,1/3+2,4]; owed=opts[Math.floor((Date.now()/1000)%opts.length)];
+  owed=Math.round(owed*6)/6; onPan=0; document.getElementById("owedShk").textContent=owed; update(); };
+renderWeights(); update();
+</script>
+</body>
+</html>
